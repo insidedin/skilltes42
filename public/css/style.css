@@ -1,0 +1,22 @@
+:root{
+    --default-font:'Poppins', 'sans-serif';
+    --heading-font:'Poppins' 'sans-serif';
+}
+
+body{
+    font-family:var(--default-font);
+}
+
+.navbar{
+    font-family:var(--heading-font);
+    background-color: white;
+}
+
+.navbar-nav{
+    justify-content: space-between;
+    margin-right: 10px;
+}
+
+.home {
+    height: 100vh;
+}
