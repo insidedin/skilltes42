@@ -4,9 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Penjualan; //hubungkan Model Penjualan
-use App\Models\Barang;
+use App\Models\Barang; //hubungkan Model Barang
 class PenjualanController extends Controller
 {
+    //fungsi tampilan dan pemanggilan data penjualan
     public function penjualan(Request $request)
     {
         $query = Penjualan::with('barang')->latest();
@@ -21,12 +22,15 @@ class PenjualanController extends Controller
         return view('penjualan.penjualan', compact('penjualans'));
     }
 
+    //fungsi menampilkan halaman form penjualan
     public function create()
     {
         $barangs = Barang::orderBy('nama_barang')->get();
         return view('penjualan.create', compact('barangs'));
     }
 
+
+    //fungsi menyimpan data penjualan
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -46,12 +50,14 @@ class PenjualanController extends Controller
         return redirect()->route('penjualan')->with('message', 'Penjualan berhasil ditambahkan');
     }
 
+    //fungsi menampilkan halaman edit penjualan
     public function edit(Penjualan $penjualan)
     {
         $barangs = Barang::orderBy('nama_barang')->get();
         return view('penjualan.edit', compact('penjualan', 'barangs'));
     }
 
+     //fungsi mengupdate data penjualan
     public function update(Request $request, Penjualan $penjualan)
     {
         $validated = $request->validate([
@@ -70,6 +76,7 @@ class PenjualanController extends Controller
         return redirect()->route('penjualan')->with('message', 'Penjualan berhasil diupdate');
     }
 
+    //fungsi untuk menghapus data penjualan
     public function destroy(Penjualan $penjualan)
     {
         $penjualan->delete();
