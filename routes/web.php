@@ -5,6 +5,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\BarangController;
+use App\Http\Controllers\PenjualanController;
+
 
 
 Route::get('/', function () {
@@ -34,4 +36,9 @@ Route::put('/barang/{id}', [BarangController::class, 'update'])->name('barang.up
 Route::delete('/barang/{id}', [BarangController::class, 'destroy'])->name('barang.destroy');
 
 // Route Penjualan
-
+Route::get('/penjualan', [PenjualanController::class, 'penjualan'])->name('penjualan');
+Route::get('/penjualan/create', [PenjualanController::class, 'create'])->name('penjualan.create');
+Route::post('/penjualan', [PenjualanController::class, 'store'])->name('penjualan.store');
+Route::get('/penjualan/{id}/edit', [PenjualanController::class, 'edit'])->name('penjualan.edit');
+Route::put('/penjualan/{id}', [PenjualanController::class, 'update'])->name('penjualan.update');
+Route::delete('/penjualan/{id}', [PenjualanController::class, 'destroy'])->name('penjualan.destroy');
